@@ -1,0 +1,36 @@
+﻿version: '3.9'
+
+services:
+  db:
+    image: postgis/postgis:15-3.4
+    container_name: commute-analytics-db
+    environment:
+      POSTGRES_USER: \\
+      POSTGRES_PASSWORD: \\
+      POSTGRES_DB: \\
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U POSTGRES_USER"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.api
+    depends_on:
+      - db
+    environment:
+      - TODO=add-env-vars
+  web:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.app
+    depends_on:
+      - api
+    environment:
+      - TODO=add-env-vars
+
+volumes:
+  db_data:
